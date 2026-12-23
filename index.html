@@ -6,17 +6,21 @@
   <title>SOFELLE — Carrito y Productos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --vino: #370214;
-      --vino-oscuro: #2c0210;
+      --vino-oscuro: #25010d;
+      --vino-hover: #570a24;
       --rosa: #f4cccc;
-      --rosa-suave: #fdf3f3;
-      --boton: #3a3f45;
-      --texto: #222222;
-      --gris: #6b6b6b;
-      --borde: #eaeaea;
+      --rosa-claro: #fdf5f6;
+      --rosa-borde: #f0dfe2;
+      --texto: #231f20;
+      --gris: #6f676a;
+      --fondo-suave: #faf7f8;
+      --blanco: #ffffff;
+      --verde-wa: #25d366;
+      --verde-wa-hover: #1db954;
     }
 
     * { box-sizing: border-box; }
@@ -25,39 +29,47 @@
       font-family: 'Open Sans', sans-serif;
       color: var(--texto);
       background: #ffffff;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ========== MODO 1: TARJETA DE PRODUCTO (SIN FOTO, PARA PONER AL LADO DEL CARRUSEL) ========== */
+    /* ========== MODO 1: TARJETA DE PRODUCTO ========== */
     .widget-producto {
-      padding: 12px 16px;
+      padding: 16px 18px;
       max-width: 520px;
+      background: var(--blanco);
+    }
+    .etiqueta-marca {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--vino);
+      background: var(--rosa-claro);
+      border: 1px solid var(--rosa-borde);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
     .titulo-prod {
-      margin: 0 0 6px;
-      font-size: 1.2rem;
-      line-height: 1.35;
-      font-weight: 600;
-      color: #222;
+      margin: 0 0 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--texto);
     }
-    .marca-upper {
-      color: var(--gris);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .vendedor {
-      font-size: 0.83rem;
-      color: var(--gris);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--borde);
+    .separador-suave {
+      height: 1px;
+      background: var(--rosa-borde);
       margin-bottom: 14px;
     }
-    .vendedor strong { color: var(--vino); }
-
     .precio-grande {
-      font-size: 1.75rem;
+      font-size: 1.9rem;
       font-weight: 700;
-      color: #222;
-      margin-bottom: 16px;
+      color: var(--vino);
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
     }
 
     .fila-acciones {
@@ -65,27 +77,31 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .selector-qty {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      border: 1.5px solid #dfd3d6;
+      border-radius: 999px;
+      padding: 3px;
+      background: #fff;
     }
     .btn-qty {
       width: 34px;
       height: 34px;
       border: none;
-      border-radius: 6px;
-      background: #f0f0f0;
-      color: #222;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--vino);
       font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s;
     }
-    .btn-qty:hover { background: #e2e2e2; }
+    .btn-qty:hover { background: var(--rosa-claro); }
     .num-qty {
-      min-width: 24px;
+      min-width: 28px;
       text-align: center;
       font-weight: 700;
       font-size: 0.96rem;
@@ -93,62 +109,103 @@
 
     .btn-agregar {
       flex: 1;
-      min-width: 185px;
-      background: var(--boton);
+      min-width: 195px;
+      background: var(--vino);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 12px 22px;
+      padding: 13px 24px;
       font-family: 'Open Sans', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 16px rgba(55, 2, 20, 0.18);
+      transition: background 0.2s, transform 0.12s;
     }
-    .btn-agregar:hover { background: var(--vino-oscuro); }
+    .btn-agregar:hover { background: var(--vino-hover); transform: translateY(-1px); }
     .btn-agregar:active { transform: scale(0.98); }
 
-    .aviso-en-carrito {
-      font-size: 0.84rem;
-      color: #0f766e;
-      font-weight: 600;
-      min-height: 22px;
-      margin-bottom: 12px;
+    /* MODO COMPACTO (IDEAL PARA LAS 4 COLUMNAS DE PARA REGALAR) */
+    .widget-compacto {
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .widget-compacto .fila-compacta {
       display: flex;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .widget-compacto .btn-agregar {
+      min-width: 0;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .widget-compacto .selector-qty {
+      padding: 2px;
+      border-radius: 8px;
+    }
+    .widget-compacto .btn-qty {
+      width: 28px;
+      height: 28px;
+      font-size: 1rem;
+    }
+    .widget-compacto .num-qty {
+      min-width: 22px;
+      font-size: 0.88rem;
+    }
+
+    .aviso-en-carrito {
+      min-height: 24px;
+      margin-bottom: 10px;
+    }
+    .pill-confirmacion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #065f46;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .pill-alerta {
+      display: inline-block;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
     }
     .link-ir-carrito {
       color: var(--vino);
-      text-decoration: underline;
       font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .detalles-extra {
-      border-top: 1px solid var(--borde);
+      border-top: 1px solid var(--rosa-borde);
       padding-top: 12px;
-      font-size: 0.83rem;
-      color: #444;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .badge-stock {
-      display: inline-block;
-      background: #e6f4ea;
-      color: #137333;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
-    .badge-stock.pocos {
-      background: #fef3c7;
-      color: #b45309;
+      font-size: 0.84rem;
+      color: #4a4346;
     }
 
-    /* ========== MODO 2: BOTÓN DE CARRITO (PARA PONER ARRIBA A LA IZQUIERDA) ========== */
+    /* ========== MODO 2: BOTÓN COMPACTO DE CARRITO ========== */
     .widget-boton-wrap {
       padding: 6px 8px;
       display: flex;
@@ -159,33 +216,28 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--vino-oscuro);
+      background: var(--vino);
       color: #fff;
       text-decoration: none;
       padding: 10px 18px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 3px 10px rgba(44, 2, 16, 0.18);
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(55, 2, 20, 0.2);
       transition: background 0.2s, transform 0.15s;
     }
     .btn-ver-carrito:hover {
-      background: #590822;
+      background: var(--vino-hover);
       transform: translateY(-1px);
     }
-    .btn-ver-carrito svg {
-      width: 21px;
-      height: 21px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
+    .btn-ver-carrito svg { width: 20px; height: 20px; fill: currentColor; }
     .contador-pill {
       background: var(--rosa);
       color: #000;
       font-weight: 700;
-      font-size: 0.8rem;
-      min-width: 24px;
-      height: 24px;
+      font-size: 0.78rem;
+      min-width: 23px;
+      height: 23px;
       padding: 0 7px;
       border-radius: 999px;
       display: inline-flex;
@@ -193,172 +245,349 @@
       justify-content: center;
     }
     .subtotal-mini {
-      font-size: 0.83rem;
-      opacity: 0.9;
+      font-size: 0.82rem;
       font-weight: 600;
-      border-left: 1px solid rgba(255,255,255,0.3);
+      border-left: 1px solid rgba(255,255,255,0.28);
       padding-left: 10px;
     }
 
     /* ========== MODO 3: PÁGINA COMPLETA DEL CARRITO ========== */
-    .pagina-carrito {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
+    body.fondo-carrito {
+      background: var(--fondo-suave);
+      min-height: 100vh;
     }
-    .carrito-titulo {
+    .carrito-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .carrito-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rosa-borde);
+    }
+    .carrito-header h1 {
       font-family: 'Playfair Display', serif;
       color: var(--vino);
-      font-size: 1.7rem;
-      margin: 0 0 6px;
-    }
-    .carrito-sub {
-      color: var(--gris);
-      font-size: 0.9rem;
-      margin: 0 0 20px;
-    }
-    .caja-lista {
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-      margin-bottom: 20px;
-    }
-    .item-fila {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--borde);
-      flex-wrap: wrap;
-    }
-    .item-fila:last-child { border-bottom: none; }
-    .item-texto { flex: 1; min-width: 200px; }
-    .item-texto strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--vino);
-    }
-    .item-texto small {
-      display: block;
-      color: var(--gris);
-      font-size: 0.83rem;
-      margin-top: 2px;
-    }
-    .item-controles {
+      font-size: 2rem;
+      margin: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-    .item-controles button {
-      width: 30px;
-      height: 30px;
-      border: 1px solid #d5d5d5;
-      background: #fff;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .item-controles button:hover { background: var(--rosa-suave); }
-    .btn-borrar { color: #dc2626; border-color: #fecaca !important; }
-    .item-subtotal {
-      min-width: 95px;
-      text-align: right;
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .vacio-box {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--gris);
-    }
-    .links-seguir {
-      display: flex;
-      gap: 8px;
+      gap: 12px;
       flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 14px;
     }
-    .links-seguir a {
-      text-decoration: none;
-      border: 1px solid var(--vino);
-      color: var(--vino);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .links-seguir a:hover { background: var(--vino); color: #fff; }
-
-    .caja-confirmar {
-      background: #faf8f9;
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .campos-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .campo {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d5cdd0;
-      border-radius: 8px;
+    .pill-conteo-header {
       font-family: 'Open Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--rosa);
+      color: var(--vino);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .link-volver {
+      color: var(--vino);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rosa-borde);
+      background: #fff;
+      transition: background 0.15s;
+    }
+    .link-volver:hover { background: var(--rosa-claro); }
+
+    .carrito-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .lista-productos-carrito {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-item {
+      background: #fff;
+      border: 1px solid var(--rosa-borde);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(55, 2, 20, 0.04);
+      transition: box-shadow 0.2s;
+    }
+    .card-item:hover {
+      box-shadow: 0 8px 22px rgba(55, 2, 20, 0.08);
+    }
+    .item-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fdf0f1, #f6dfe4);
+      border: 1px solid var(--rosa-borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .item-detalles {
+      flex: 1;
+      min-width: 0;
+    }
+    .item-meta-top {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gris);
+      margin-bottom: 3px;
+    }
+    .item-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--vino);
+      margin: 0 0 4px;
+    }
+    .item-precio-unit {
+      font-size: 0.84rem;
+      color: var(--gris);
+    }
+    .item-derecha {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .item-subtotal {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--texto);
+    }
+    .controles-fila {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stepper-mini {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #e2d5d8;
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--fondo-suave);
+    }
+    .stepper-mini button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--vino);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .stepper-mini button:hover { background: var(--rosa); }
+    .stepper-mini span {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
       font-size: 0.9rem;
     }
-    .total-linea {
+    .btn-quitar-item {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #f7d6d9;
+      background: #fff5f5;
+      color: #c81e1e;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: background 0.15s;
+    }
+    .btn-quitar-item:hover { background: #fee2e2; }
+
+    .resumen-card {
+      background: #fff;
+      border: 1px solid var(--rosa-borde);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 26px rgba(55, 2, 20, 0.06);
+      position: sticky;
+      top: 18px;
+    }
+    .resumen-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--vino);
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rosa-borde);
+    }
+    .resumen-linea {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      font-size: 0.92rem;
+      color: #4d4548;
+      margin-bottom: 10px;
+    }
+    .resumen-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      margin: 12px 0 16px;
+      border-top: 1px dashed #e2cfd3;
+      border-bottom: 1px dashed #e2cfd3;
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--vino);
-      padding: 12px 0;
-      border-top: 1px solid var(--borde);
-      margin-bottom: 12px;
     }
-    .botones-confirmar {
+    .campo-grupo {
       display: flex;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-    .btn-vaciar {
-      background: #e9e9e9;
-      color: #333;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
+    .campo-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e6d8db;
+      border-radius: 10px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
-    .btn-confirmar-wa {
-      flex: 1;
-      min-width: 220px;
-      background: #25d366;
+    .campo-input:focus { border-color: var(--vino); }
+
+    .btn-wa-confirmar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--verde-wa);
       color: #fff;
       text-decoration: none;
-      text-align: center;
-      padding: 13px 22px;
+      padding: 14px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 1rem;
-      display: inline-block;
+      font-size: 0.98rem;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+      transition: background 0.2s, transform 0.12s;
+      margin-bottom: 10px;
     }
-    .btn-confirmar-wa:hover { background: #1ebe5d; }
-    .btn-confirmar-wa.desactivado {
-      background: #b5dec4;
-      pointer-events: none;
+    .btn-wa-confirmar:hover {
+      background: var(--verde-wa-hover);
+      transform: translateY(-1px);
+    }
+    .btn-vaciar-sutil {
+      width: 100%;
+      background: transparent;
+      color: var(--gris);
+      border: 1px solid #e6d8db;
+      padding: 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-vaciar-sutil:hover {
+      background: #fff5f5;
+      color: #b91c1c;
+      border-color: #fecaca;
     }
 
-    /* ========== MODO 4: PANEL DE ENLACES PARA PEGAR EN GOOGLE SITES ========== */
+    /* Estado vacío */
+    .estado-vacio-card {
+      background: #fff;
+      border: 1px solid var(--rosa-borde);
+      border-radius: 20px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(55, 2, 20, 0.05);
+    }
+    .icono-bolsa-vacia {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fdf0f1, #f4cccc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--vino);
+    }
+    .icono-bolsa-vacia svg { width: 34px; height: 34px; fill: currentColor; }
+    .estado-vacio-card h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--vino);
+      font-size: 1.55rem;
+      margin: 0 0 8px;
+    }
+    .estado-vacio-card p {
+      color: var(--gris);
+      max-width: 460px;
+      margin: 0 auto 26px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .grid-cats-vacio {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .cat-btn-card {
+      flex: 1 1 130px;
+      max-width: 145px;
+      text-decoration: none;
+      background: var(--fondo-suave);
+      border: 1px solid var(--rosa-borde);
+      border-radius: 14px;
+      padding: 16px 10px;
+      color: var(--vino);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+    .cat-btn-card span.emoji { font-size: 1.6rem; }
+    .cat-btn-card:hover {
+      background: var(--vino);
+      color: #fff;
+      border-color: var(--vino);
+      transform: translateY(-2px);
+    }
+
+    /* ========== MODO 4: PANEL DE ENLACES ========== */
     .panel-admin {
-      max-width: 920px;
+      max-width: 940px;
       margin: 24px auto;
       padding: 0 18px 50px;
     }
@@ -369,30 +598,30 @@
     }
     .panel-grupo {
       margin-top: 24px;
-      border: 1px solid var(--borde);
-      border-radius: 10px;
+      border: 1px solid var(--rosa-borde);
+      border-radius: 12px;
       overflow: hidden;
     }
     .panel-grupo h3 {
       margin: 0;
-      background: var(--vino-oscuro);
+      background: var(--vino);
       color: #fff;
-      padding: 10px 14px;
-      font-size: 0.95rem;
+      padding: 11px 16px;
+      font-size: 0.94rem;
     }
     .fila-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--borde);
+      padding: 11px 16px;
+      border-bottom: 1px solid #f0e8ea;
       flex-wrap: wrap;
       font-size: 0.86rem;
     }
     .fila-link:last-child { border-bottom: none; }
     .url-code {
-      background: #f5f5f5;
+      background: #f7f3f4;
       padding: 4px 8px;
       border-radius: 6px;
       font-family: monospace;
@@ -403,15 +632,28 @@
       background: var(--vino);
       color: #fff;
       border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       font-size: 0.8rem;
     }
 
-    @media (max-width: 600px) {
-      .campos-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .carrito-grid { grid-template-columns: 1fr; }
+      .resumen-card { position: static; }
+    }
+    @media (max-width: 520px) {
+      .card-item { flex-wrap: wrap; }
+      .item-derecha {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #f3e8ea;
+        padding-top: 10px;
+      }
+      .carrito-header h1 { font-size: 1.55rem; }
     }
   </style>
 </head>
@@ -423,26 +665,34 @@
     const NUMERO_WHATSAPP = "573180011616";
     const CLAVE_STORAGE = "sofelle_carrito_unico_v1";
 
-    // Enlaces reales de tus subpáginas en Google Sites
+    // IMPORTANTE: Si tu dirección publicada de Google Sites cambia, actualízala aquí:
     const URLS_SITIO = {
       inicio: "https://sites.google.com/view/multicolor-store-papeleria/inicio",
       maquillaje: "https://sites.google.com/view/multicolor-store-papeleria/maquillaje",
       piel: "https://sites.google.com/view/multicolor-store-papeleria/cuidado-de-la-piel",
       bolsos: "https://sites.google.com/view/multicolor-store-papeleria/bolsos",
       accesorios: "https://sites.google.com/view/multicolor-store-papeleria/accesorios",
+      regalar: "https://sites.google.com/view/multicolor-store-papeleria/para-regalar",
       carrito: "https://sites.google.com/view/multicolor-store-papeleria/carrito"
     };
 
-    // Tus 25 productos exactos
+    const iconosCategoria = {
+      "Accesorios": "🪞",
+      "Cuidado de la piel": "🧴",
+      "Bolsos": "👜",
+      "Maquillaje": "💄",
+      "Para regalar": "🎁"
+    };
+
     const productos = [
       // ACCESORIOS
-      { codigo: "G005",  nombre: "Cepillo espejo", marca: "Marca blanca", stock: 6, categoria: "Accesorios", precio: 7000 },
-      { codigo: "G006",  nombre: "Espejo", marca: "Marca blanca", stock: 6, categoria: "Accesorios", precio: 9649 },
+      { codigo: "G005",  nombre: "Cepillo espejo", marca: "", stock: 6, categoria: "Accesorios", precio: 7000 },
+      { codigo: "G006",  nombre: "Espejo", marca: "", stock: 6, categoria: "Accesorios", precio: 9649 },
 
       // CUIDADO DE LA PIEL
       { codigo: "G0002", nombre: "Mascarillas faciales", marca: "Bioaqua", stock: 12, categoria: "Cuidado de la piel", precio: 4000 },
       { codigo: "G003",  nombre: "Mascarilla puntos negros", marca: "Pilaten", stock: 12, categoria: "Cuidado de la piel", precio: 2000 },
-      { codigo: "G009",  nombre: "Mantequilla corporal", marca: "Marca blanca", stock: 4, categoria: "Cuidado de la piel", precio: 15625 },
+      { codigo: "G009",  nombre: "Mantequilla corporal", marca: "", stock: 4, categoria: "Cuidado de la piel", precio: 15625 },
 
       // BOLSOS
       { codigo: "G019",  nombre: "Bolso loncherita", marca: "SOFELLE", stock: 1, categoria: "Bolsos", precio: 37368 },
@@ -454,7 +704,7 @@
       { codigo: "G025",  nombre: "Bolso tejido azul", marca: "SOFELLE", stock: 1, categoria: "Bolsos", precio: 14912 },
 
       // MAQUILLAJE
-      { codigo: "G0001", nombre: "Borla x 6 unidades", marca: "Marca blanca", stock: 6, categoria: "Maquillaje", precio: 4386 },
+      { codigo: "G0001", nombre: "Borla x 6 unidades", marca: "", stock: 6, categoria: "Maquillaje", precio: 4386 },
       { codigo: "G004",  nombre: "Paleta rubor, contorno, iluminador", marca: "Isabela", stock: 6, categoria: "Maquillaje", precio: 15789 },
       { codigo: "G007",  nombre: "Lip gloss grande aplicador pH", marca: "Isabela", stock: 6, categoria: "Maquillaje", precio: 7895 },
       { codigo: "G008",  nombre: "Rubor líquido", marca: "Isabela", stock: 6, categoria: "Maquillaje", precio: 7895 },
@@ -466,14 +716,23 @@
       { codigo: "G015",  nombre: "Iluminador en polvo", marca: "Smile", stock: 3, categoria: "Maquillaje", precio: 11111 },
       { codigo: "G016",  nombre: "Lip oil", marca: "Kitch-wa", stock: 3, categoria: "Maquillaje", precio: 7018 },
       { codigo: "G017",  nombre: "Pestañina", marca: "Prosa", stock: 5, categoria: "Maquillaje", precio: 22222 },
-      { codigo: "G018",  nombre: "Sombra Stitch", marca: "Marca blanca", stock: 2, categoria: "Maquillaje", precio: 19000 }
+      { codigo: "G018",  nombre: "Sombra Stitch", marca: "", stock: 2, categoria: "Maquillaje", precio: 19000 },
+
+      // PARA REGALAR (CAJAS SORPRESA)
+      { codigo: "G026",  nombre: "Caja Sorpresa Pequeña", marca: "", stock: 50, categoria: "Para regalar", precio: 15000 },
+      { codigo: "G027",  nombre: "Caja Sorpresa Mediana", marca: "", stock: 50, categoria: "Para regalar", precio: 30000 },
+      { codigo: "G028",  nombre: "Caja Sorpresa Grande", marca: "", stock: 50, categoria: "Para regalar", precio: 50000 },
+      { codigo: "G029",  nombre: "Caja Sorpresa Extragrande", marca: "", stock: 50, categoria: "Para regalar", precio: 100000 }
     ];
 
-    // Canal de comunicación en tiempo real entre el botón "Agregar" y el ícono del carrito
     let canal = null;
     try { canal = new BroadcastChannel("sofelle_sync_carrito"); } catch (e) {}
-
     let ultimoSnapshot = "";
+
+    function limpiarMarca(marca) {
+      if (!marca) return "";
+      return marca.trim().toLowerCase() === "marca blanca" ? "" : marca.trim();
+    }
 
     function leerCarrito() {
       try {
@@ -501,22 +760,47 @@
     const params = new URLSearchParams(window.location.search);
     const modo = (params.get("modo") || "").toLowerCase();
     const idParam = (params.get("id") || "").trim().toUpperCase();
+    const esCompacto = params.get("compacto") === "1";
 
-    // ==================== 1. WIDGET DE UN SOLO PRODUCTO (SIN FOTO) ====================
+    // ==================== 1. TARJETA DE PRODUCTO ====================
     let qtyActual = 1;
 
     function renderProducto(prod) {
       const carrito = leerCarrito();
       const enCarrito = carrito.find(i => i.codigo === prod.codigo);
-      const stockClase = prod.stock <= 2 ? "badge-stock pocos" : "badge-stock";
-      const stockTexto = prod.stock === 1 ? "Última unidad disponible" : `${prod.stock} disponibles`;
+      const marcaVisible = limpiarMarca(prod.marca);
+
+      const avisoHtml = enCarrito
+        ? `<div class="pill-confirmacion">
+             <span>✓ Tienes ${enCarrito.cantidad} en tu carrito</span>
+             <a class="link-ir-carrito" href="${URLS_SITIO.carrito}" target="_blank" rel="noopener">Ver en el carrito →</a>
+           </div>`
+        : "";
+
+      if (esCompacto) {
+        document.getElementById("app").innerHTML = `
+          <div class="widget-compacto">
+            <div class="fila-compacta">
+              <div class="selector-qty">
+                <button class="btn-qty" onclick="cambiarQty(-1, ${prod.stock})" aria-label="Disminuir">−</button>
+                <span class="num-qty" id="numQty">${qtyActual}</span>
+                <button class="btn-qty" onclick="cambiarQty(1, ${prod.stock})" aria-label="Aumentar">+</button>
+              </div>
+              <button class="btn-agregar" onclick="agregarProducto('${prod.codigo}')">
+                Agregar
+              </button>
+            </div>
+            <div class="aviso-en-carrito" id="avisoEstado">${avisoHtml}</div>
+          </div>
+        `;
+        return;
+      }
 
       document.getElementById("app").innerHTML = `
         <div class="widget-producto">
-          <h1 class="titulo-prod">
-            <span class="marca-upper">${prod.marca}</span> | ${prod.nombre}
-          </h1>
-          <div class="vendedor">Vendido por <strong>SOFELLE</strong> · Código: ${prod.codigo}</div>
+          ${marcaVisible ? `<span class="etiqueta-marca">${marcaVisible}</span>` : ""}
+          <h1 class="titulo-prod">${prod.nombre}</h1>
+          <div class="separador-suave"></div>
 
           <div class="precio-grande">$ ${formatoPrecio(prod.precio)}</div>
 
@@ -531,15 +815,9 @@
             </button>
           </div>
 
-          <div class="aviso-en-carrito" id="avisoEstado">
-            ${enCarrito
-              ? `<span>✓ En tu carrito: ${enCarrito.cantidad} unidad(es)</span>
-                 <a class="link-ir-carrito" href="${URLS_SITIO.carrito}" target="_top">Ver carrito</a>`
-              : ""}
-          </div>
+          <div class="aviso-en-carrito" id="avisoEstado">${avisoHtml}</div>
 
           <div class="detalles-extra">
-            <div><span class="${stockClase}">${stockTexto}</span></div>
             <div>Categoría: <strong>${prod.categoria}</strong></div>
           </div>
         </div>
@@ -565,8 +843,7 @@
       if (yaTiene + qtyActual > prod.stock) {
         const aviso = document.getElementById("avisoEstado");
         if (aviso) {
-          aviso.style.color = "#b45309";
-          aviso.innerHTML = `Máximo disponible: ${prod.stock} (ya tienes ${yaTiene} en el carrito)`;
+          aviso.innerHTML = `<span class="pill-alerta">Ya alcanzaste la cantidad máxima para este producto</span>`;
         }
         return;
       }
@@ -577,7 +854,7 @@
         carrito.push({
           codigo: prod.codigo,
           nombre: prod.nombre,
-          marca: prod.marca,
+          marca: limpiarMarca(prod.marca),
           categoria: prod.categoria,
           precio: prod.precio,
           stock: prod.stock,
@@ -590,7 +867,7 @@
       renderProducto(prod);
     };
 
-    // ==================== 2. WIDGET BOTÓN DE CARRITO (SUPERIOR IZQUIERDA) ====================
+    // ==================== 2. BOTÓN COMPACTO DE CARRITO ====================
     function renderBotonCarrito() {
       const carrito = leerCarrito();
       const unidades = carrito.reduce((s, i) => s + i.cantidad, 0);
@@ -598,7 +875,7 @@
 
       document.getElementById("app").innerHTML = `
         <div class="widget-boton-wrap">
-          <a class="btn-ver-carrito" href="${URLS_SITIO.carrito}" target="_top">
+          <a class="btn-ver-carrito" href="${URLS_SITIO.carrito}" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.24z"/>
             </svg>
@@ -610,7 +887,7 @@
       `;
     }
 
-    // ==================== 3. PÁGINA COMPLETA DEL CARRITO Y CONFIRMAR COMPRA ====================
+    // ==================== 3. PÁGINA COMPLETA DEL CARRITO ====================
     function construirEnlaceWhatsApp(carrito, nombre, direccion) {
       let msg = nombre
         ? `Hola SOFELLE, soy ${nombre} y confirmo mi pedido:\n\n`
@@ -620,7 +897,9 @@
       carrito.forEach(item => {
         const sub = item.precio * item.cantidad;
         total += sub;
-        msg += `• ${item.cantidad}x [${item.codigo}] ${item.nombre} (${item.marca}) - $${formatoPrecio(sub)}\n`;
+        const marcaTxt = limpiarMarca(item.marca);
+        const detalleMarca = marcaTxt ? ` (${marcaTxt})` : "";
+        msg += `• ${item.cantidad}x ${item.nombre}${detalleMarca} - $${formatoPrecio(sub)}\n`;
       });
       msg += `\n*Total a pagar: $${formatoPrecio(total)}*`;
       if (direccion) msg += `\nDirección / Nota: ${direccion}`;
@@ -629,24 +908,44 @@
     }
 
     function renderPaginaCarrito() {
+      document.body.classList.add("fondo-carrito");
       const carrito = leerCarrito();
       const nombrePrev = document.getElementById("campoNombre") ? document.getElementById("campoNombre").value : "";
       const dirPrev = document.getElementById("campoDir") ? document.getElementById("campoDir").value : "";
+      const totalUnidades = carrito.reduce((s, i) => s + i.cantidad, 0);
 
       if (carrito.length === 0) {
         document.getElementById("app").innerHTML = `
-          <div class="pagina-carrito">
-            <h1 class="carrito-titulo">Tu carrito de compras</h1>
-            <div class="caja-lista">
-              <div class="vacio-box">
-                <p style="font-size:1.05rem; margin:0 0 8px;">Aún no has agregado productos a tu carrito.</p>
-                <p style="margin:0;">Explora nuestras secciones y agrega tus favoritos:</p>
-                <div class="links-seguir">
-                  <a href="${URLS_SITIO.accesorios}" target="_top">Accesorios</a>
-                  <a href="${URLS_SITIO.bolsos}" target="_top">Bolsos</a>
-                  <a href="${URLS_SITIO.maquillaje}" target="_top">Maquillaje</a>
-                  <a href="${URLS_SITIO.piel}" target="_top">Cuidado de la piel</a>
-                </div>
+          <div class="carrito-shell">
+            <div class="carrito-header">
+              <h1>Tu Carrito <span class="pill-conteo-header">0 productos</span></h1>
+              <a class="link-volver" href="${URLS_SITIO.inicio}" target="_blank" rel="noopener">← Volver a la tienda</a>
+            </div>
+
+            <div class="estado-vacio-card">
+              <div class="icono-bolsa-vacia">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/>
+                </svg>
+              </div>
+              <h2>Tu carrito está esperando tus favoritos</h2>
+              <p>Todos los productos que agregues desde cualquiera de nuestras secciones aparecerán automáticamente aquí para confirmar tu pedido por WhatsApp.</p>
+              <div class="grid-cats-vacio">
+                <a class="cat-btn-card" href="${URLS_SITIO.maquillaje}" target="_blank" rel="noopener">
+                  <span class="emoji">💄</span><span>Maquillaje</span>
+                </a>
+                <a class="cat-btn-card" href="${URLS_SITIO.piel}" target="_blank" rel="noopener">
+                  <span class="emoji">🧴</span><span>Cuidado de la piel</span>
+                </a>
+                <a class="cat-btn-card" href="${URLS_SITIO.bolsos}" target="_blank" rel="noopener">
+                  <span class="emoji">👜</span><span>Bolsos</span>
+                </a>
+                <a class="cat-btn-card" href="${URLS_SITIO.accesorios}" target="_blank" rel="noopener">
+                  <span class="emoji">🪞</span><span>Accesorios</span>
+                </a>
+                <a class="cat-btn-card" href="${URLS_SITIO.regalar}" target="_blank" rel="noopener">
+                  <span class="emoji">🎁</span><span>Para regalar</span>
+                </a>
               </div>
             </div>
           </div>
@@ -655,23 +954,32 @@
       }
 
       let total = 0;
-      const filasHtml = carrito.map((item, i) => {
+      const itemsHtml = carrito.map((item, i) => {
         const sub = item.precio * item.cantidad;
         total += sub;
+        const emoji = iconosCategoria[item.categoria] || "🛍️";
+        const marcaTxt = limpiarMarca(item.marca);
+        const metaTop = [marcaTxt, item.categoria].filter(Boolean).join(" · ");
+
         return `
-          <div class="item-fila">
-            <div class="item-texto">
-              <strong>${item.nombre}</strong>
-              <small>${item.marca} · Ref: ${item.codigo} · ${item.categoria}</small>
-              <small>Precio unitario: $${formatoPrecio(item.precio)}</small>
+          <div class="card-item">
+            <div class="item-avatar">${emoji}</div>
+            <div class="item-detalles">
+              <div class="item-meta-top">${metaTop}</div>
+              <h3 class="item-nombre">${item.nombre}</h3>
+              <div class="item-precio-unit">$${formatoPrecio(item.precio)} c/u</div>
             </div>
-            <div class="item-controles">
-              <button onclick="cambiarItemCarrito(${i}, -1)" aria-label="Quitar uno">−</button>
-              <span style="min-width:22px; text-align:center; font-weight:700;">${item.cantidad}</span>
-              <button onclick="cambiarItemCarrito(${i}, 1)" aria-label="Agregar uno">+</button>
-              <button class="btn-borrar" onclick="borrarItemCarrito(${i})" aria-label="Eliminar">🗑</button>
+            <div class="item-derecha">
+              <div class="item-subtotal">$${formatoPrecio(sub)}</div>
+              <div class="controles-fila">
+                <div class="stepper-mini">
+                  <button onclick="cambiarItemCarrito(${i}, -1)" aria-label="Quitar uno">−</button>
+                  <span>${item.cantidad}</span>
+                  <button onclick="cambiarItemCarrito(${i}, 1)" aria-label="Agregar uno">+</button>
+                </div>
+                <button class="btn-quitar-item" onclick="borrarItemCarrito(${i})" aria-label="Eliminar producto">✕</button>
+              </div>
             </div>
-            <div class="item-subtotal">$${formatoPrecio(sub)}</div>
           </div>
         `;
       }).join("");
@@ -679,37 +987,40 @@
       const waUrl = construirEnlaceWhatsApp(carrito, nombrePrev.trim(), dirPrev.trim());
 
       document.getElementById("app").innerHTML = `
-        <div class="pagina-carrito">
-          <h1 class="carrito-titulo">Tu carrito de compras</h1>
-          <p class="carrito-sub">Revisa los productos agregados y presiona confirmar para enviarnos tu pedido por WhatsApp.</p>
-
-          <div class="caja-lista">${filasHtml}</div>
-
-          <div class="caja-confirmar">
-            <div class="campos-grid">
-              <input type="text" id="campoNombre" class="campo" placeholder="Tu nombre (opcional)" value="${nombrePrev.replace(/"/g, '&quot;')}" oninput="actualizarLinkWa()">
-              <input type="text" id="campoDir" class="campo" placeholder="Barrio / dirección o nota (opcional)" value="${dirPrev.replace(/"/g, '&quot;')}" oninput="actualizarLinkWa()">
-            </div>
-
-            <div class="total-linea">
-              <span>Total del pedido</span>
-              <span>$${formatoPrecio(total)}</span>
-            </div>
-
-            <div class="botones-confirmar">
-              <button class="btn-vaciar" onclick="vaciarTodoCarrito()">Vaciar carrito</button>
-              <a id="btnConfirmarWa" class="btn-confirmar-wa" href="${waUrl}" target="_blank" rel="noopener">
-                Confirmar compra por WhatsApp
-              </a>
-            </div>
+        <div class="carrito-shell">
+          <div class="carrito-header">
+            <h1>Tu Carrito <span class="pill-conteo-header">${totalUnidades} ${totalUnidades === 1 ? "producto" : "productos"}</span></h1>
+            <a class="link-volver" href="${URLS_SITIO.inicio}" target="_blank" rel="noopener">← Seguir comprando</a>
           </div>
 
-          <div class="links-seguir" style="margin-top:20px;">
-            <a href="${URLS_SITIO.inicio}" target="_top">← Volver a Inicio</a>
-            <a href="${URLS_SITIO.accesorios}" target="_top">Accesorios</a>
-            <a href="${URLS_SITIO.bolsos}" target="_top">Bolsos</a>
-            <a href="${URLS_SITIO.maquillaje}" target="_top">Maquillaje</a>
-            <a href="${URLS_SITIO.piel}" target="_top">Cuidado de la piel</a>
+          <div class="carrito-grid">
+            <div class="lista-productos-carrito">${itemsHtml}</div>
+
+            <aside class="resumen-card">
+              <h2>Resumen de tu pedido</h2>
+              <div class="resumen-linea">
+                <span>Productos (${totalUnidades})</span>
+                <span>$${formatoPrecio(total)}</span>
+              </div>
+              <div class="resumen-linea">
+                <span>Envío</span>
+                <span>A coordinar por WhatsApp</span>
+              </div>
+              <div class="resumen-total">
+                <span>Total</span>
+                <span>$${formatoPrecio(total)}</span>
+              </div>
+
+              <div class="campo-grupo">
+                <input type="text" id="campoNombre" class="campo-input" placeholder="Tu nombre (opcional)" value="${nombrePrev.replace(/"/g, '&quot;')}" oninput="actualizarLinkWa()">
+                <input type="text" id="campoDir" class="campo-input" placeholder="Ciudad, dirección o nota (opcional)" value="${dirPrev.replace(/"/g, '&quot;')}" oninput="actualizarLinkWa()">
+              </div>
+
+              <a id="btnConfirmarWa" class="btn-wa-confirmar" href="${waUrl}" target="_blank" rel="noopener">
+                <span>Confirmar pedido por WhatsApp</span>
+              </a>
+              <button class="btn-vaciar-sutil" onclick="vaciarTodoCarrito()">Vaciar carrito</button>
+            </aside>
           </div>
         </div>
       `;
@@ -745,10 +1056,10 @@
       renderPaginaCarrito();
     };
 
-    // ==================== 4. PANEL DE ENLACES (AL ABRIR LA URL BASE) ====================
+    // ==================== 4. PANEL DE ENLACES ====================
     function renderPanelEnlaces() {
       const base = window.location.origin + window.location.pathname;
-      const grupos = ["Accesorios", "Cuidado de la piel", "Bolsos", "Maquillaje"];
+      const grupos = ["Accesorios", "Cuidado de la piel", "Bolsos", "Maquillaje", "Para regalar"];
 
       const fila = (etiqueta, url) => `
         <div class="fila-link">
@@ -764,19 +1075,29 @@
         <div class="panel-admin">
           <h1>Enlaces listos para pegar en tu Google Site</h1>
           <p style="color:#555;">En Google Sites ve a <strong>Insertar → Incorporar → Por URL</strong> (elige <em>Página completa</em>) y pega cada enlace donde corresponda.</p>
-
           <div class="panel-grupo">
             <h3>1. Botón de Carrito y Página de Confirmación</h3>
-            ${fila("Botón 🛒 Carrito (poner arriba a la izquierda en Inicio y en cada subpágina)", base + "?modo=boton")}
-            ${fila("Página completa del Carrito (poner en la subpágina /carrito)", base + "?modo=carrito")}
+            ${fila("Botón 🛒 Carrito (opcional en subpáginas)", base + "?modo=boton")}
+            ${fila("Página completa del Carrito (para la subpágina /carrito)", base + "?modo=carrito")}
           </div>
       `;
 
       grupos.forEach(cat => {
         const items = productos.filter(p => p.categoria === cat);
-        html += `<div class="panel-grupo"><h3>Productos de ${cat} (poner al lado derecho de cada foto)</h3>`;
+        const subtitulo = cat === "Para regalar"
+          ? "Productos de Para regalar (usa el botón compacto debajo de cada caja)"
+          : `Productos de ${cat} (al lado derecho de cada foto)`;
+        html += `<div class="panel-grupo"><h3>${subtitulo}</h3>`;
         items.forEach(p => {
-          html += fila(`[${p.codigo}] ${p.nombre} — ${p.marca} ($${formatoPrecio(p.precio)})`, `${base}?id=${p.codigo}`);
+          const marcaTxt = limpiarMarca(p.marca);
+          const sufijoMarca = marcaTxt ? ` — ${marcaTxt}` : "";
+          const etiqueta = `${p.nombre}${sufijoMarca} ($${formatoPrecio(p.precio)})`;
+          if (cat === "Para regalar") {
+            html += fila(`${etiqueta} — Botón compacto (debajo del precio)`, `${base}?id=${p.codigo}&compacto=1`);
+            html += fila(`${etiqueta} — Tarjeta completa`, `${base}?id=${p.codigo}`);
+          } else {
+            html += fila(etiqueta, `${base}?id=${p.codigo}`);
+          }
         });
         html += `</div>`;
       });
@@ -793,7 +1114,7 @@
       });
     };
 
-    // ==================== ENRUTADOR Y SINCRONIZACIÓN EN VIVO ====================
+    // ==================== ENRUTADOR Y SINCRONIZACIÓN ====================
     function renderActual() {
       if (modo === "boton") {
         renderBotonCarrito();
@@ -804,17 +1125,14 @@
         if (prod) {
           renderProducto(prod);
         } else {
-          document.getElementById("app").innerHTML = `<p style="padding:16px; color:#b91c1c;">No se encontró el código <strong>${idParam}</strong>.</p>`;
+          document.getElementById("app").innerHTML = `<p style="padding:16px; color:#b91c1c;">No se encontró el producto solicitado.</p>`;
         }
       } else {
         renderPanelEnlaces();
       }
     }
 
-    // Sincronización instantánea entre todos los widgets de la página y entre subpáginas
-    if (canal) {
-      canal.onmessage = () => renderActual();
-    }
+    if (canal) canal.onmessage = () => renderActual();
     window.addEventListener("storage", (e) => {
       if (e.key === CLAVE_STORAGE) renderActual();
     });
